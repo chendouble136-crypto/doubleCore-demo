@@ -1,0 +1,23 @@
+import React from "react";
+import { Navigate } from "react-router-dom";
+import Layouts from "./layouts";
+
+export default [
+  {
+    path: "/",
+    element: <Navigate to="/people" replace />,
+  },
+  {
+    path: "/login",
+    component: () => React.lazy(() => import("./view/login")),
+  },
+  {
+    component: Layouts,
+    children: [
+      {
+        path: "/people",
+        component: () => React.lazy(() => import("./view/people")),
+      },
+    ],
+  },
+];

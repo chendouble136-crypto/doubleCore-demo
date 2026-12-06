@@ -1,0 +1,29 @@
+{
+  "name": "doublecore-demo",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "__ENV=local nodemon ./server.js",
+    "start:prod": "__ENV=production node ./server.js",
+    "build:dev": "__ENV=locale node ./build.js",
+    "build:prod": "__ENV=production node ./build.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chendouble136-crypto/doubleCore-demo.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/chendouble136-crypto/doubleCore-demo/issues"
+  },
+  "homepage": "https://github.com/chendouble136-crypto/doubleCore-demo#readme",
+  "dependencies": {
+    "generate-password": "^1.7.1",
+    "jsonwebtoken": "^9.0.3",
+    "moment": "^2.31.0",
+    "uuid": "^14.0.3"
+  }
+}
