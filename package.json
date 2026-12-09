@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "__ENV=local nodemon ./server.js",
+    "start": "__ENV=local node ./server.js",
     "start:prod": "__ENV=production node ./server.js",
     "build:dev": "__ENV=locale node ./build.js",
     "build:prod": "__ENV=production node ./build.js"

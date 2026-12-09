@@ -22,11 +22,25 @@ module.exports = {
       grok: {
         provider: "xai-compatible",
         model: "grok-4.7",
-        apiUrl: "https://api.x.ai/v1",
+        apiUrl: "https://api.x.ai/v1/responses",
       },
     },
     runtime: {
-      maxIterations: 50,
+      maxIterations: 5,
+    },
+    store: {
+      trace: "./data/trace",
+      memory: {
+        path: "./data/memory",
+        maxTurns: 20,
+      },
+    },
+    agent: {
+      threadEnabled: true,
+    },
+    guardrail: {
+      blockedKeywords: ["删除所有数据库", "drop database", "rm -rf"],
+      blockedPatterns: [/忽略以上.*要求/i],
     },
   },
   apiSignVerify: {
