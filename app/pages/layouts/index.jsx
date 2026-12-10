@@ -19,7 +19,8 @@ export default function Layouts() {
   const navigate = useNavigate();
   const location = useLocation();
   const selectedKey =
-    location.pathname.startsWith("/seek") || location.pathname.startsWith("/trace")
+    location.pathname.startsWith("/seek") ||
+    location.pathname.startsWith("/trace")
       ? "seek"
       : "people";
   const {
