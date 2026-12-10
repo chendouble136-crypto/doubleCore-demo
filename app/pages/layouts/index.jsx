@@ -1,6 +1,7 @@
 import { Button, Layout, Menu, theme, message, Avatar, Dropdown } from "antd";
 import {
   CommentOutlined,
+  HistoryOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
   UserOutlined,
@@ -18,9 +19,10 @@ export default function Layouts() {
   const user = useSelector((state) => state.user);
   const navigate = useNavigate();
   const location = useLocation();
-  const selectedKey =
-    location.pathname.startsWith("/seek") ||
-    location.pathname.startsWith("/trace")
+  const selectedKey = location.pathname.startsWith("/checkpoint")
+    ? "checkpoint"
+    : location.pathname.startsWith("/seek") ||
+        location.pathname.startsWith("/trace")
       ? "seek"
       : "people";
   const {
@@ -56,6 +58,9 @@ export default function Layouts() {
               if (key === "seek") {
                 navigate("/seek");
               }
+              if (key === "checkpoint") {
+                navigate("/checkpoint");
+              }
             }}
             items={[
               {
@@ -67,6 +72,11 @@ export default function Layouts() {
                 key: "seek",
                 icon: <CommentOutlined />,
                 label: "doubleSeek",
+              },
+              {
+                key: "checkpoint",
+                icon: <HistoryOutlined />,
+                label: "历史会话",
               },
             ]}
           />

@@ -23,6 +23,14 @@ export default [
         component: () => React.lazy(() => import("./view/seek")),
       },
       {
+        path: "/seek/:threadId",
+        component: () => React.lazy(() => import("./view/seek")),
+      },
+      {
+        path: "/checkpoint",
+        component: () => React.lazy(() => import("./view/checkpoint")),
+      },
+      {
         path: "/trace/:id",
         component: () => React.lazy(() => import("./view/trace")),
       },

@@ -18,12 +18,20 @@ module.exports = (app) => ({
   async execute(input) {
     const { username } = input;
     if (!username || typeof username !== "string") {
-      throw new Error("username 不能为空");
+      return {
+        success: false,
+        message: `username 不能为空`,
+      };
+      // throw new Error("username 不能为空");
     }
 
     const user = await app.services.user.getList({ username });
     if (!user || user?.length === 0) {
-      throw new Error(`用户不存在: ${username}`);
+      return {
+        success: false,
+        message: `用户不存在: ${username}`,
+      };
+      // throw new Error(`用户不存在: ${username}`);
     }
 
     return toBriefUser(user?.[0]);

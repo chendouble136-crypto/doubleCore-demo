@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Button, Collapse, Input, Typography } from "antd";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { MarkdownView, RunSteps } from "../../widgets";
+import curl from "$doublecoreCurl";
 import streamRequest from "../../common/stream";
 import "./index.less";
 
@@ -78,11 +79,32 @@ function readRun(data) {
 
 export default function Seek() {
   const navigate = useNavigate();
+  const { threadId: routeThreadId } = useParams();
   const threadRef = useRef(null);
   const sendingRef = useRef(false);
   const [messages, setMessages] = useState(loadMessages);
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
+
+  const fetchCheckpoint = async () => {
+    setSending(true);
+    try {
+      const res = await curl({
+        method: "get",
+        url: `/api/ai/checkpoint/${routeThreadId}`,
+      });
+      setMessages(res?.data?.messages || []);
+    } finally {
+      setSending(false);
+    }
+  };
+
+  useEffect(() => {
+    if (routeThreadId) {
+      fetchCheckpoint();
+      writeStorage(THREAD_KEY, routeThreadId);
+    }
+  }, [routeThreadId]);
 
   useEffect(() => {
     //在一轮对话结束后再去存sessionStorage，避免在对话过程中频繁写入
@@ -105,6 +127,7 @@ export default function Seek() {
     writeStorage(MESSAGE_KEY, "");
     setMessages([]);
     setDraft("");
+    navigate(`/seek`);
   };
 
   const send = async () => {
@@ -132,7 +155,7 @@ export default function Seek() {
     );
 
     const res = await streamRequest({
-      url: "/api/ai/agent/run",
+      url: "/api/ai/agent/run/stream",
       data: {
         input,
         agentName: AGENT_NAME,
@@ -194,11 +217,11 @@ export default function Seek() {
             输入一个问题，例如查询人员或城市天气。
           </Typography.Text>
         ) : null}
-        {messages.map((item, index) => {
-          const isLatest = index === messages.length - 1;
+        {messages.map((item, msgIndex) => {
+          const isLatest = msgIndex === messages.length - 1;
           if (item.role === "user") {
             return (
-              <div className="seek-row seek-row-user" key={item.id}>
+              <div className="seek-row seek-row-user" key={msgIndex}>
                 <div className="seek-bubble seek-bubble-user">
                   {item.content}
                 </div>
@@ -206,7 +229,7 @@ export default function Seek() {
             );
           }
           return (
-            <div className="seek-row" key={item.id}>
+            <div className="seek-row" key={msgIndex}>
               <div className="seek-bubble seek-bubble-assistant">
                 {item.pending && !item.content ? (
                   <Typography.Text type="secondary">
