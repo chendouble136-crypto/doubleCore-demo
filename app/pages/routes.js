@@ -18,6 +18,14 @@ export default [
         path: "/people",
         component: () => React.lazy(() => import("./view/people")),
       },
+      {
+        path: "/seek",
+        component: () => React.lazy(() => import("./view/seek")),
+      },
+      {
+        path: "/trace/:id",
+        component: () => React.lazy(() => import("./view/trace")),
+      },
     ],
   },
 ];

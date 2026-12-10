@@ -22,8 +22,13 @@
   "homepage": "https://github.com/chendouble136-crypto/doubleCore-demo#readme",
   "dependencies": {
     "generate-password": "^1.7.1",
+    "highlight.js": "^11.12.0",
     "jsonwebtoken": "^9.0.3",
     "moment": "^2.31.0",
+    "react-markdown": "^10.1.0",
+    "rehype-highlight": "^7.0.2",
+    "rehype-raw": "^7.0.0",
+    "remark-gfm": "^4.0.1",
     "uuid": "^14.0.3"
   }
 }

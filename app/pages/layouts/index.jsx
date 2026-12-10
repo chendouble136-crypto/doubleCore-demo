@@ -1,12 +1,11 @@
 import { Button, Layout, Menu, theme, message, Avatar, Dropdown } from "antd";
 import {
+  CommentOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
-  UploadOutlined,
   UserOutlined,
-  VideoCameraOutlined,
 } from "@ant-design/icons";
-import { Outlet, useNavigate } from "react-router-dom";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import curl from "$doublecoreCurl";
@@ -18,6 +17,11 @@ export default function Layouts() {
   const [collapsed, setCollapsed] = useState(false);
   const user = useSelector((state) => state.user);
   const navigate = useNavigate();
+  const location = useLocation();
+  const selectedKey =
+    location.pathname.startsWith("/seek") || location.pathname.startsWith("/trace")
+      ? "seek"
+      : "people";
   const {
     token: { colorBgContainer, borderRadiusLG },
   } = theme.useToken();
@@ -43,12 +47,25 @@ export default function Layouts() {
           <Menu
             theme="dark"
             mode="inline"
-            defaultSelectedKeys={["1"]}
+            selectedKeys={[selectedKey]}
+            onClick={({ key }) => {
+              if (key === "people") {
+                navigate("/people");
+              }
+              if (key === "seek") {
+                navigate("/seek");
+              }
+            }}
             items={[
               {
-                key: "1",
+                key: "people",
                 icon: <UserOutlined />,
                 label: "人员管理",
+              },
+              {
+                key: "seek",
+                icon: <CommentOutlined />,
+                label: "doubleSeek",
               },
             ]}
           />

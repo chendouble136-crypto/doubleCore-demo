@@ -22,6 +22,7 @@ module.exports = {
       grok: {
         provider: "xai-compatible",
         model: "grok-4.7",
+
         apiUrl: "https://api.x.ai/v1/responses",
       },
     },
