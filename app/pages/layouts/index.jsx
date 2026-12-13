@@ -4,6 +4,7 @@ import {
   HistoryOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
+  NodeIndexOutlined,
   UserOutlined,
 } from "@ant-design/icons";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
@@ -19,12 +20,13 @@ export default function Layouts() {
   const user = useSelector((state) => state.user);
   const navigate = useNavigate();
   const location = useLocation();
-  const selectedKey = location.pathname.startsWith("/checkpoint")
-    ? "checkpoint"
-    : location.pathname.startsWith("/seek") ||
-        location.pathname.startsWith("/trace")
-      ? "seek"
-      : "people";
+  const selectedKey = location.pathname.startsWith("/trace")
+    ? "trace"
+    : location.pathname.startsWith("/checkpoint")
+      ? "checkpoint"
+      : location.pathname.startsWith("/seek")
+        ? "seek"
+        : "people";
   const {
     token: { colorBgContainer, borderRadiusLG },
   } = theme.useToken();
@@ -61,6 +63,9 @@ export default function Layouts() {
               if (key === "checkpoint") {
                 navigate("/checkpoint");
               }
+              if (key === "trace") {
+                navigate("/trace");
+              }
             }}
             items={[
               {
@@ -77,6 +82,11 @@ export default function Layouts() {
                 key: "checkpoint",
                 icon: <HistoryOutlined />,
                 label: "历史会话",
+              },
+              {
+                key: "trace",
+                icon: <NodeIndexOutlined />,
+                label: "轨迹管理",
               },
             ]}
           />

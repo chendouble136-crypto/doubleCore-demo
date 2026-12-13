@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Button, Collapse, Input, Typography } from "antd";
+import { PlusOutlined } from "@ant-design/icons";
 import { useNavigate, useParams } from "react-router-dom";
 import { MarkdownView, RunSteps } from "../../widgets";
 import curl from "$doublecoreCurl";
@@ -155,7 +156,7 @@ export default function Seek() {
     );
 
     const res = await streamRequest({
-      url: "/api/ai/agent/run/stream",
+      url: "/api/ai/agent/run",
       data: {
         input,
         agentName: AGENT_NAME,
@@ -207,7 +208,14 @@ export default function Seek() {
             提问后会展示这次回答的步骤，并沿用同一个会话
           </Typography.Text>
         </div>
-        <Button onClick={resetConversation} disabled={sending}>
+        <Button
+          shape="round"
+          icon={<PlusOutlined />}
+          onClick={resetConversation}
+          disabled={sending}
+          type="primary"
+          size="large"
+        >
           新对话
         </Button>
       </div>

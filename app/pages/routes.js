@@ -31,6 +31,10 @@ export default [
         component: () => React.lazy(() => import("./view/checkpoint")),
       },
       {
+        path: "/trace",
+        component: () => React.lazy(() => import("./view/traces")),
+      },
+      {
         path: "/trace/:id",
         component: () => React.lazy(() => import("./view/trace")),
       },

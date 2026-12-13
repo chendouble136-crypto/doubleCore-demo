@@ -1,0 +1,13 @@
+config 扫描挂载完成
+middleware 扫描挂载完成
+routerSchema 扫描挂载完成
+controller 扫描挂载完成
+service 扫描挂载完成
+skill 扫描挂载完成
+tool 扫描挂载完成
+agent 扫描挂载完成
+extend 扫描挂载完成
+全局core 中间件 注册完成
+全局业务中间件 注册完成
+router 注册完成
+Koa server started at http://0.0.0.0:3002

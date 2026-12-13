@@ -51,9 +51,9 @@ export default function TraceDetail() {
       <Button
         type="link"
         style={{ paddingLeft: 0 }}
-        onClick={() => navigate("/seek")}
+        onClick={() => navigate(-1)}
       >
-        返回 doubleSeek
+        返回上一页
       </Button>
       <Typography.Title level={4}>步骤流程</Typography.Title>
       <Typography.Paragraph type="secondary">运行 {id}</Typography.Paragraph>

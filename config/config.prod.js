@@ -22,17 +22,56 @@ module.exports = {
       grok: {
         provider: "xai-compatible",
         model: "grok-4.7",
-        apiUrl: "https://api.x.ai/v1",
+        apiKey: process.env.XAI_API_KEY,
+        apiUrl: "https://api.x.ai/v1/responses",
       },
     },
     runtime: {
-      maxIterations: 50,
+      maxIterations: 5,
     },
     store: {
       trace: "./data/trace",
       memory: {
         path: "./data/memory",
         maxTurns: 20,
+      },
+      qdrant: {
+        url: "http://localhost:6333",
+        collection: {
+          name: "knowledge_base",
+          vectors: {
+            size: 1024,
+            distance: "Cosine",
+          },
+        },
+        fixturesPath: "./data/fixtures",
+      },
+    },
+    embedding: {
+      default: "qwen",
+      models: {
+        qwen: {
+          provider: "openai-compatible",
+          baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1",
+          model: "qwen3.7-text-embedding",
+          apiKey: process.env.QWEN_API_KEY,
+        },
+        rerank: {
+          provider: "openai-compatible",
+          baseURL:
+            "https://maas.qianwenaiapi.com/api/v1/services/rerank/text-rerank/text-rerank",
+          model: "qwen3.7-text-rerank",
+          apiKey: process.env.QWEN_API_KEY,
+        },
+      },
+    },
+    rag: {
+      chunk: { size: 200, overlap: 30 },
+      topK: 5,
+      tool: {
+        name: "retrieve",
+        description:
+          "从 elpis 知识库检索片段（实验室用途 · jd 项目契约）、陈双简历；回答必须引用 docId",
       },
     },
     agent: {
