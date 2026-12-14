@@ -38,6 +38,10 @@ export default [
         path: "/trace/:id",
         component: () => React.lazy(() => import("./view/trace")),
       },
+      {
+        path: "/knowledge",
+        component: () => React.lazy(() => import("./view/knowledge")),
+      },
     ],
   },
 ];

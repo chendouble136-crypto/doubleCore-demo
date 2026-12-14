@@ -27,13 +27,14 @@ module.exports = {
       },
     },
     runtime: {
-      maxIterations: 5,
+      maxIterations: 20,
     },
     store: {
       trace: "./data/trace",
       memory: {
         path: "./data/memory",
-        maxTurns: 20,
+        recentTokens: 8000,
+        summaryTokens: 1500,
       },
       qdrant: {
         url: "http://localhost:6333",
@@ -76,6 +77,9 @@ module.exports = {
     },
     agent: {
       threadEnabled: true,
+    },
+    mcp: {
+      servers: [{ name: "web", url: "http://127.0.0.1:3101/mcp" }],
     },
     guardrail: {
       blockedKeywords: ["删除所有数据库", "drop database", "rm -rf"],

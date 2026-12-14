@@ -33,7 +33,8 @@ module.exports = {
       trace: "./data/trace",
       memory: {
         path: "./data/memory",
-        maxTurns: 20,
+        recentTokens: 8000,
+        summaryTokens: 1500,
       },
       qdrant: {
         url: "http://localhost:6333",
@@ -56,6 +57,13 @@ module.exports = {
           model: "qwen3.7-text-embedding",
           apiKey: process.env.QWEN_API_KEY,
         },
+        rerank: {
+          provider: "openai-compatible",
+          baseURL:
+            "https://maas.qianwenaiapi.com/api/v1/services/rerank/text-rerank/text-rerank",
+          model: "qwen3.7-text-rerank",
+          apiKey: process.env.QWEN_API_KEY,
+        },
       },
     },
     rag: {
@@ -69,6 +77,9 @@ module.exports = {
     },
     agent: {
       threadEnabled: true,
+    },
+    mcp: {
+      servers: [{ name: "web", url: "http://127.0.0.1:3101/mcp" }],
     },
     guardrail: {
       blockedKeywords: ["删除所有数据库", "drop database", "rm -rf"],

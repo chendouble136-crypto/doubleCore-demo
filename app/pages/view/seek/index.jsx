@@ -156,7 +156,7 @@ export default function Seek() {
     );
 
     const res = await streamRequest({
-      url: "/api/ai/agent/run",
+      url: "/api/ai/agent/run/stream",
       data: {
         input,
         agentName: AGENT_NAME,
@@ -222,7 +222,7 @@ export default function Seek() {
       <div className="seek-thread" ref={threadRef}>
         {messages.length === 0 ? (
           <Typography.Text type="secondary">
-            输入一个问题，例如查询人员或城市天气。
+            输入一个问题，例如查询人员或私有知识库中的内容。
           </Typography.Text>
         ) : null}
         {messages.map((item, msgIndex) => {

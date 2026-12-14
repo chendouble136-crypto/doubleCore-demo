@@ -1,7 +1,7 @@
 const agent = {
   name: "project-assistant",
   skills: ["user-query"],
-  tools: ["get-weather", "retrieve"],
+  tools: ["retrieve", "search_web", "fetch_page"],
   promptFile: "../prompts/project-assistant.prompt.js",
 };
 

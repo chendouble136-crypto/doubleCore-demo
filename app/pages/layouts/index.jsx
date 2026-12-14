@@ -1,5 +1,6 @@
 import { Button, Layout, Menu, theme, message, Avatar, Dropdown } from "antd";
 import {
+  BookOutlined,
   CommentOutlined,
   HistoryOutlined,
   MenuFoldOutlined,
@@ -24,8 +25,10 @@ export default function Layouts() {
     ? "trace"
     : location.pathname.startsWith("/checkpoint")
       ? "checkpoint"
-      : location.pathname.startsWith("/seek")
-        ? "seek"
+    : location.pathname.startsWith("/seek")
+      ? "seek"
+      : location.pathname.startsWith("/knowledge")
+        ? "knowledge"
         : "people";
   const {
     token: { colorBgContainer, borderRadiusLG },
@@ -66,6 +69,9 @@ export default function Layouts() {
               if (key === "trace") {
                 navigate("/trace");
               }
+              if (key === "knowledge") {
+                navigate("/knowledge");
+              }
             }}
             items={[
               {
@@ -87,6 +93,11 @@ export default function Layouts() {
                 key: "trace",
                 icon: <NodeIndexOutlined />,
                 label: "轨迹管理",
+              },
+              {
+                key: "knowledge",
+                icon: <BookOutlined />,
+                label: "知识库",
               },
             ]}
           />
