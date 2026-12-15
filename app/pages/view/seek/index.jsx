@@ -9,7 +9,7 @@ import "./index.less";
 
 const THREAD_KEY = "doubleSeek.threadId";
 const MESSAGE_KEY = "doubleSeek.messages";
-const AGENT_NAME = "project-assistant";
+const AGENT_NAME = "supervisor";
 
 function readStorage(key) {
   try {
@@ -245,6 +245,15 @@ export default function Seek() {
                   </Typography.Text>
                 ) : (
                   <>
+                    {item.runId ? (
+                      <Button
+                        type="link"
+                        style={{ paddingLeft: 0 }}
+                        onClick={() => navigate(`/trace/${item.runId}`)}
+                      >
+                        查看步骤流程
+                      </Button>
+                    ) : null}
                     {item.steps?.length ? (
                       <Collapse
                         size="small"
@@ -261,15 +270,6 @@ export default function Seek() {
                     <div className="seek-answer">
                       <MarkdownView text={item.content} />
                     </div>
-                    {item.runId ? (
-                      <Button
-                        type="link"
-                        style={{ paddingLeft: 0 }}
-                        onClick={() => navigate(`/trace/${item.runId}`)}
-                      >
-                        查看步骤流程
-                      </Button>
-                    ) : null}
                   </>
                 )}
               </div>

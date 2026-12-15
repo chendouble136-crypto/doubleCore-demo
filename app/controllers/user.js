@@ -1,6 +1,8 @@
 module.exports = (app) => {
   const moment = require("moment");
-  const BaseController = require("doublecore").Controller.Base(app);
+  const BaseController = require("@double2chen/double-core").Controller.Base(
+    app,
+  );
   return class UserController extends BaseController {
     /**
      * 创建用户

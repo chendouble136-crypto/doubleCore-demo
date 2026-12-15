@@ -1,4 +1,5 @@
-import { Tag, Timeline, Typography } from "antd";
+import { Button, Tag, Timeline, Typography } from "antd";
+import { useNavigate } from "react-router-dom";
 import MarkdownView from "../markdown-view";
 
 const TYPE_META = {
@@ -50,6 +51,7 @@ function stepDetail(step) {
 }
 
 export default function RunSteps({ steps }) {
+  const navigate = useNavigate();
   const items = (steps || []).map((step, index) => {
     const meta = TYPE_META[step?.type] || {
       label: step?.type || "步骤",
@@ -68,6 +70,15 @@ export default function RunSteps({ steps }) {
               <Typography.Text type="secondary">
                 第 {step.iteration + 1} 轮
               </Typography.Text>
+            ) : null}
+            {step?.childRunId ? (
+              <Button
+                type="link"
+                style={{ paddingLeft: 0 }}
+                onClick={() => navigate(`/trace/${step.childRunId}`)}
+              >
+                查看步骤流程
+              </Button>
             ) : null}
           </div>
           {details.map((item) => (

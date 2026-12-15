@@ -1,6 +1,8 @@
 module.exports = (app) => {
   const jwt = require("jsonwebtoken");
-  const BaseController = require("doublecore").Controller.Base(app);
+  const BaseController = require("@double2chen/double-core").Controller.Base(
+    app,
+  );
   return class AuthController extends BaseController {
     /**
      * 登录
