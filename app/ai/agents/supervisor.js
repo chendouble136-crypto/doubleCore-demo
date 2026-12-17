@@ -6,7 +6,7 @@ const agent = {
     {
       name: "project-assistant",
       description:
-        "人员信息、内部文档、实验室说明、项目 homePage 契约、陈双简历",
+        "支持创建人员、查询人员信息、内部文档、实验室说明、项目 homePage 契约、陈双简历；凡非幂等类型操作必须先 delegate",
     },
     {
       name: "web-assistant",
